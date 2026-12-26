@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Kikara（キカラ）— メール送信前の曜日ズレ・不適切語ポカヨケ",
+  "short_name": "Kikara",
+  "version": "1.0.0",
+  "description": "編集中に気づく、送信前のポカヨケ。問題がなければ何も表示せず、曜日ズレ・ありえない日付・不適切語があるときだけ送信ボタン横にそっと知らせます。",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Kikara",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

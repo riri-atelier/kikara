@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kikara — プライバシーポリシー / Privacy Policy</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+        color: #0f172a;
+        background: #f8fafc;
+        line-height: 1.75;
+      }
+      main {
+        max-width: 760px;
+        margin: 36px auto;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 36px 40px;
+      }
+      h1 { margin: 0 0 8px; font-size: 26px; color: #0f766e; }
+      h2 { margin: 28px 0 10px; font-size: 18px; color: #0f172a; border-bottom: 2px solid #ccfbf1; padding-bottom: 4px; }
+      p, li { font-size: 15px; color: #334155; }
+      .meta { font-size: 13px; color: #64748b; margin-bottom: 24px; }
+      .badge {
+        display: inline-block;
+        background: #ccfbf1;
+        color: #0f766e;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 16px;
+      }
+      hr { border: none; border-top: 1px solid #e2e8f0; margin: 36px 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="badge">Zero Data Collection / データ収集なし</span>
+      <h1>Kikara プライバシーポリシー</h1>
+      <p class="meta">最終更新日：2026年12月26日</p>
+
+      <h2>1. データの収集・外部送信について</h2>
+      <p>
+        ブラウザ拡張機能およびメールアドオン「Kikara（キカラ）」（以下「本拡張機能」）は、ユーザーの個人データ、メール本文、件名、宛先、添付ファイル名、閲覧履歴、利用統計を<strong>一切収集・送信しません</strong>。
+      </p>
+      <p>
+        日付と曜日の照合やNGワードの判定を含むすべての処理は、お使いのブラウザまたはメールソフトの内部で 100% ローカルに完結します。外部サーバー、AI API、アナリティクスサービスへのネットワーク通信は一切行いません。
+      </p>
+
+      <h2>2. 端末内に保存されるデータ</h2>
+      <p>
+        本拡張機能は、ユーザーが設定画面で選択した ON/OFF 設定および任意で登録した NG ワードのみを、ブラウザ標準のローカル保存領域（<code>storage.local</code>）に保存します。これらのデータはユーザーの端末外へ送信されません。
+      </p>
+
+      <h2>3. 要求する権限と用途</h2>
+      <ul>
+        <li><code>storage</code>：設定画面の ON/OFF 状態およびユーザー登録 NG ワードを端末内へ保存するために使用します。</li>
+        <li><code>https://mail.google.com/*</code>（ブラウザ版）：Gmail のメール作成画面上で日付の矛盾や指定 NG ワードをローカル判定し、送信ボタン横に警告バッジを表示するためにのみ使用します。</li>
+        <li><code>compose</code>（Thunderbird 版）：送信前の下書き内容と添付ファイル名をローカル判定するためにのみ使用します。</li>
+      </ul>
+
+      <h2>4. 第三者への提供</h2>
+      <p>データを一切収集しないため、第三者への提供・販売・共有は一切ありません。</p>
+
+      <h2>5. お問い合わせ</h2>
+      <p>本プライバシーポリシーに関するお問い合わせは、<a href="mailto:riri-atelier@pm.me">riri-atelier@pm.me</a> または配布ページのサポート欄よりご連絡ください。</p>
+
+      <hr />
+
+      <h1>Kikara Privacy Policy (English)</h1>
+      <p class="meta">Last updated: December 26, 2026</p>
+
+      <h2>1. No Data Collection or External Transmission</h2>
+      <p>
+        <strong>Kikara</strong> does <strong>not</strong> collect, store remotely, transmit, sell, or share any personal data, email content, subject lines, recipients, attachment filenames, browsing history, or telemetry.
+      </p>
+      <p>
+        All checks (date/weekday verification, impossible calendar date detection, and NG-word matching) execute 100% locally inside your browser or mail client with zero network requests and zero AI API calls.
+      </p>
+
+      <h2>2. Local Storage Only</h2>
+      <p>
+        Kikara stores only your toggle preferences and optional custom NG words locally on your device via the browser's <code>storage.local</code> API.
+      </p>
+
+      <h2>3. Permissions Used</h2>
+      <ul>
+        <li><code>storage</code>: Saves your local preferences and custom NG words on your device.</li>
+        <li><code>https://mail.google.com/*</code> (Chrome / Firefox): Reads the active Gmail compose box locally to display an inline badge next to the Send button when an issue is detected.</li>
+        <li><code>compose</code> (Thunderbird): Reads draft text and attachment names locally immediately before sending.</li>
+      </ul>
+
+      <h2>4. Contact</h2>
+      <p>For questions about this policy, please contact <a href="mailto:riri-atelier@pm.me">riri-atelier@pm.me</a> or use the support link on the store listing.</p>
+    </main>
+  </body>
+</html>

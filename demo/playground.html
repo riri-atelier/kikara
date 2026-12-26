@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kikara v1.0 — ローカル検証プレイグラウンド</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", sans-serif;
+        background: #f1f5f9;
+        color: #0f172a;
+        padding: 24px;
+      }
+      .container {
+        max-width: 820px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .hero {
+        background: #0f172a;
+        color: #ffffff;
+        padding: 18px 22px;
+        border-radius: 14px;
+      }
+      .hero h1 { margin: 0 0 6px; font-size: 19px; }
+      .hero p { margin: 0; font-size: 13px; color: #cbd5e1; }
+      .mode-bar {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 10px 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        font-size: 12.5px;
+      }
+      .mode-bar select, .mode-bar input[type="number"] {
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-size: 12.5px;
+      }
+      .presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .preset-btn {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 7px 11px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #1e293b;
+        cursor: pointer;
+      }
+      .preset-btn:hover { background: #e2e8f0; }
+      .composer {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 18px 20px;
+        box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      label { font-size: 12px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px; }
+      input[type="text"], textarea {
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-family: inherit;
+        font-size: 14px;
+      }
+      textarea { min-height: 160px; resize: vertical; line-height: 1.6; }
+      .attach-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .attach-row input { flex: 1; }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 12.5px;
+      }
+      .chip button {
+        border: none;
+        background: none;
+        cursor: pointer;
+        color: #64748b;
+        font-weight: 700;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-top: 6px;
+        border-top: 1px solid #f1f5f9;
+      }
+      .send-btn {
+        background: #1a73e8;
+        color: #ffffff;
+        border: none;
+        border-radius: 999px;
+        padding: 10px 22px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .send-btn:hover { background: #1557b0; }
+      .log {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 13px;
+        color: #334155;
+      }
+      .log strong { color: #059669; }
+    </style>
+  </head>
+  <body data-pokayoke-playground>
+    <div class="container">
+      <section class="hero">
+        <h1>Kikara（キカラ）v1.0 — ローカル検証プレイグラウンド</h1>
+        <p>問題があるときだけ送信ボタンの横に具体的な中身つきバッジを表示します（クリックで詳細表示／問題0件なら完全無音）。</p>
+      </section>
+
+      <div class="presets">
+        <button type="button" class="preset-btn" data-preset="clean">1. 正常メール（完全無音）</button>
+        <button type="button" class="preset-btn" data-preset="weekday">2. 曜日ズレ</button>
+        <button type="button" class="preset-btn" data-preset="invalid-date">3. ありえない日付</button>
+        <button type="button" class="preset-btn" data-preset="sensitive">4. 不適切語・誤変換（バーカ）</button>
+        <button type="button" class="preset-btn" data-preset="quote-clean">5. 引用ノイズ除外（完全無音）</button>
+      </div>
+
+      <section class="composer" data-pokayoke-compose>
+        <div>
+          <label for="recipients">宛先（To：国別ドメイン自動判定の検証用）</label>
+          <input id="recipients" type="text" data-pokayoke-recipients value="tanaka@example.co.jp" />
+        </div>
+
+        <div>
+          <label for="subject">件名</label>
+          <input id="subject" type="text" data-pokayoke-subject value="お打ち合わせ日程のご連絡" />
+        </div>
+
+        <div>
+          <label for="body">本文</label>
+          <textarea id="body" data-pokayoke-body>お世話になっております。
+次回のお打ち合わせですが、2026年12月28日（日）14:00よりお願いいたします。
+資料を添付いたしますので、ご確認ください。</textarea>
+        </div>
+
+        <div>
+          <label>添付ファイル（仮想）</label>
+          <div class="attach-row">
+            <input id="new-file" type="text" placeholder="例: 見積書_下書き.pdf" />
+            <button type="button" class="preset-btn" id="add-file">添付を追加</button>
+          </div>
+          <div class="chips" id="chips" style="margin-top: 8px;"></div>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" class="send-btn" data-pokayoke-send>送信</button>
+        </div>
+      </section>
+
+      <section class="log" id="log">
+        送信ログ：まだ送信されていません。
+      </section>
+    </div>
+
+    <script>
+      const recipientsEl = document.getElementById('recipients');
+      const subjectEl = document.getElementById('subject');
+      const bodyEl = document.getElementById('body');
+      const chipsEl = document.getElementById('chips');
+      const newFileEl = document.getElementById('new-file');
+      const logEl = document.getElementById('log');
+      const sendBtn = document.querySelector('[data-pokayoke-send]');
+
+      let files = [];
+
+      function renderChips() {
+        chipsEl.innerHTML = '';
+        files.forEach((name, idx) => {
+          const chip = document.createElement('span');
+          chip.className = 'chip';
+          chip.dataset.pokayokeAttachment = name;
+          chip.textContent = name;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.textContent = '×';
+          del.addEventListener('click', () => {
+            files.splice(idx, 1);
+            renderChips();
+          });
+          chip.appendChild(del);
+          chipsEl.appendChild(chip);
+        });
+      }
+
+      document.getElementById('add-file').addEventListener('click', () => {
+        const v = newFileEl.value.trim();
+        if (!v) return;
+        files.push(v);
+        newFileEl.value = '';
+        renderChips();
+      });
+
+      sendBtn.addEventListener('click', () => {
+        const time = new Date().toLocaleTimeString('ja-JP');
+        logEl.innerHTML = `送信ログ：<strong>${time} に送信イベントが通過しました</strong>（宛先: ${recipientsEl.value} / 件名: ${subjectEl.value} / 添付: ${files.length}件）`;
+      });
+
+      const PRESETS = {
+        clean: {
+          recipients: 'tanaka@example.co.jp',
+          subject: 'お打ち合わせ日程のご連絡',
+          body: 'お世話になっております。\n2027年1月12日（火）14:00よりよろしくお願いいたします。\n資料を添付いたします。',
+          files: ['提案資料_20270112.pdf'],
+        },
+        weekday: {
+          recipients: 'tanaka@example.co.jp',
+          subject: '会議日程のご案内',
+          body: 'お世話になっております。\n2027年1月12日（月）10:00〜11:00にてお願いいたします。',
+          files: [],
+        },
+        'invalid-date': {
+          recipients: 'tanaka@example.co.jp',
+          subject: 'ご提出期限のご連絡',
+          body: 'お世話になっております。\n提出期限は 2027年2月30日 までにお願いいたします。',
+          files: [],
+        },
+        'sensitive': {
+          recipients: 'tanaka@example.co.jp',
+          subject: 'お打ち合わせのご案内',
+          body: 'お世話になっております。\n音声入力の誤変換でバーカと入ってしまいました。',
+          files: [],
+        },
+        'quote-clean': {
+          recipients: 'tanaka@example.co.jp',
+          subject: 'Re: 資料のご送付',
+          body: 'ご送付ありがとうございます。内容を確認いたしました。\n添付は不要ですので、このまま進めてください。\n\nOn 2026/12/20, Tanaka wrote:\n> 資料を添付いたします。\n> 12月1日（月）までに確認をお願いします。',
+          files: [],
+        },
+      };
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          recipientsEl.value = p.recipients;
+          subjectEl.value = p.subject;
+          bodyEl.value = p.body;
+          files = [...p.files];
+          renderChips();
+          bodyEl.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      });
+
+      renderChips();
+    </script>
+    <script src="./content.js"></script>
+  </body>
+</html>

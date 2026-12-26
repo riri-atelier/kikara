@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kikara — 送信前の確認</title>
+    <link rel="stylesheet" href="confirm.css" />
+  </head>
+  <body>
+    <header class="header" id="header">
+      <div class="icon-badge">!</div>
+      <div>
+        <h1 id="title">送信前に確認したい点があります</h1>
+        <p class="subtitle">問題なければ「このまま送信」、修正するなら「戻って修正」を選んでください。</p>
+      </div>
+    </header>
+
+    <main class="body" id="findings"></main>
+
+    <footer class="footer">
+      <div class="actions">
+        <button type="button" id="proceed" class="btn-proceed">確認済み・このまま送信する</button>
+        <button type="button" id="cancel" class="btn-cancel">戻って修正する</button>
+      </div>
+    </footer>
+
+    <script src="confirm.js"></script>
+  </body>
+</html>
