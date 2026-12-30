@@ -63,7 +63,8 @@ function buildThunderbirdManifest() {
     name: 'Kikara（キカラ）— 送信前の曜日ズレ・不適切語ポカヨケ',
     short_name: 'Kikara',
     version: VERSION,
-    description: baseManifest.description,
+    description:
+      '問題がなければ完全無音。日付と曜日のズレ・ありえない日付・不適切語やNGワードがあるときだけ、送信前に確認ウィンドウでそっと知らせる 100% ローカル動作のポカヨケです。',
     permissions: ['compose', 'storage'],
     icons: baseManifest.icons,
     background: {
