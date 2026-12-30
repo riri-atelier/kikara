@@ -11,6 +11,14 @@
 
 ---
 
+## インストール（公式ストア）
+
+- **Firefox（Gmail 向け）**：[Firefox Add-ons（AMO）](https://addons.mozilla.org/addon/kikara/)
+- **Thunderbird**：[Thunderbird Add-ons（ATN）](https://addons.thunderbird.net/addon/kikara/)
+- **プライバシーポリシー**：[https://riri-atelier.github.io/kikara/privacy-policy.html](https://riri-atelier.github.io/kikara/privacy-policy.html)
+
+---
+
 ## v1.0 のチェック機能（全 5 項目）
 
 ### 初期値 ON（入れてそのまま使える 3 項目）
